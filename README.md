@@ -1,40 +1,56 @@
-# CCNA / Network Systems Packet Tracer Labs
+# CCNA & Network Systems Labs
 
-A collection of completed **Cisco Packet Tracer** lab exercises (`.pkt`) and accompanying lab documentation (`.docx`, `.pdf`) covering core CCNA-level networking fundamentals: IPv4/IPv6 addressing, VLSM subnetting, routing algorithms, static-to-dynamic routing migrations, RIPv2, multi-area OSPFv2, and multi-area OSPFv3.
+A structured collection of completed **Cisco Packet Tracer** lab topologies (`.pkt`), Cisco IOS CLI configurations, and technical lab documentation covering core CCNA-level routing and IP addressing concepts.
 
----
-
-## Overview
-
-These labs were completed using **Cisco Packet Tracer** and the **Cisco IOS CLI**, progressing from foundational device connectivity and IP addressing to multi-area IPv4 and IPv6 dynamic routing designs.
-
-### Key Topics Covered
-
-- **LAN/Router Fundamentals:** Device cabling, router FastEthernet interface configuration (`no shutdown`), host static IPv4 addressing, and ICMP `ping` verification.
-- **VLSM & IP Subnetting:** Designing variable-length subnet masks (`/23`, `/24`, `/30`) from a Class B address block (`130.111.0.0/16`) for multi-sized LANs and point-to-point router links.
-- **Routing Algorithms:** Manual convergence trace of **Distance Vector (Bellman-Ford)** routing tables and **Dijkstra's Shortest Path First (SPF)** algorithm.
-- **Dynamic Routing (IPv4):** Removing legacy static routes and configuring **RIPv2** (`version 2`, `no auto-summary`) across VLSM subnets.
-- **Multi-Area OSPFv2 (IPv4):** Configuring OSPF areas, splitting links across non-backbone areas (Area 101 & Area 200), and bridging areas via an **Area 0 backbone** and Area Border Router (ABR).
-- **Multi-Area OSPFv3 (IPv6):** Designing `/64` point-to-point addressing under `2001:DB8:ACAD::/48`, enabling `ipv6 unicast-routing`, configuring OSPFv3 router IDs and interface-level areas across Areas 0, 101, and 200, and verifying neighbor adjacencies (`FULL`) and inter-area (`OI`) routes.
+Each lab is organized into its own folder with a GitHub-rendered `README.md`, original Packet Tracer simulation file, and accompanying documentation/diagrams.
 
 ---
 
-## Lab Inventory
+## Skills & Protocols Demonstrated
 
-| Lab | Packet Tracer File | Documentation | Summary of Completed Work |
+| Domain | Competencies & Technologies | Labs |
+| :--- | :--- | :--- |
+| **IP Addressing & Subnetting** | IPv4/IPv6 addressing, Variable Length Subnet Masking (VLSM `/23`, `/24`, `/30`), `/48` → `/64` IPv6 link allocation | [Lab 01](./01-basic-lan-connectivity/), [Lab 04](./04-vlsm-ipv4-subnetting/), [Lab 10](./10-multi-area-ospfv3-ipv6/) |
+| **Routing Theory** | Distance Vector (Bellman-Ford) convergence tables, Dijkstra's Shortest Path First (SPF) tree derivation | [Lab 06](./06-distance-vector-routing/), [Lab 08](./08-dijkstra-spf-and-multi-area-ospfv2/) |
+| **Dynamic Routing (IPv4)** | Static-to-RIPv2 migration (`version 2`, `no auto-summary`), Multi-Area OSPFv2, Area 0 backbone bridging & ABR design | [Lab 07](./07-static-to-ripv2-migration/), [Lab 08](./08-dijkstra-spf-and-multi-area-ospfv2/) |
+| **Dynamic Routing (IPv6)** | Multi-Area OSPFv3 (`ipv6 unicast-routing`, router IDs, interface-level areas, `FULL` adjacency & `OI` route verification) | [Lab 10](./10-multi-area-ospfv3-ipv6/) |
+| **Tooling & Verification** | Cisco Packet Tracer, Cisco IOS CLI (`show ip route`, `show ipv6 route`, `show ipv6 ospf neighbor`, `ping`, `ping ipv6`) | All Labs |
+
+---
+
+## Repository Structure
+
+```text
+CCNA/
+├── 01-basic-lan-connectivity/               # Router FastEthernet setup, static host IPs, ICMP ping tests
+├── 03-packet-tracer-topology/               # Packet Tracer topology file
+├── 04-vlsm-ipv4-subnetting/                 # VLSM subnet design from 130.111.0.0/16 (/23, /24, /30)
+├── 06-distance-vector-routing/              # Bellman-Ford routing table convergence & topology
+├── 07-static-to-ripv2-migration/            # Static route removal & RIPv2 configuration across VLSM subnets
+├── 08-dijkstra-spf-and-multi-area-ospfv2/   # Dijkstra SPF derivation + multi-area OSPFv2 Area 0 bridging
+├── 10-multi-area-ospfv3-ipv6/               # Multi-area IPv6 OSPFv3 (Areas 0, 101, 200) & verification
+├── .gitignore
+└── README.md
+```
+
+---
+
+## Lab Index
+
+| Lab Folder | Focus Area | Key Highlight | Files |
 | :--- | :--- | :--- | :--- |
-| **Lab 1** | [`Lab1.pkt`](./Lab1.pkt) | [`Networks Lab1.pdf`](./Networks%20Lab1.pdf) | Initial topology setup (`Router0`, 2 switches, 2 PCs), IOS CLI interface addressing (`192.168.0.0/24` & `192.168.1.0/24`), static PC configuration, and `ping` connectivity verification. |
-| **Lab 3** | [`Lab3.pkt`](./Lab3.pkt) | — | Completed Cisco Packet Tracer lab file (no separate write-up document included). |
-| **Lab 4** | [`Lab4.pkt`](./Lab4.pkt) | [`Network Systems Lab 4.docx`](./Network%20Systems%20Lab%204.docx) | VLSM subnetting plan from `130.111.0.0/16` allocating `/23` subnets (500 and 400 hosts), `/24` subnet (150 hosts), and `/30` point-to-point router links (`R1–R2`, `R2–R3`). |
-| **Lab 6** | [`Lab6.pkt`](./Lab6.pkt) | [`Network Systems Lab 6.docx`](./Network%20Systems%20Lab%206.docx) | Distance Vector routing table calculations across a 4-router topology (`R1`–`R4`) showing initial tables and Round 1 / Round 2 convergence updates. |
-| **Lab 7** | [`Lab7.pkt`](./Lab7.pkt) | [`Network Systems Lab 7.docx`](./Network%20Systems%20Lab%207.docx) | Migrating routers `R104`, `R105`, and `R106` from static routes (`ip route`) to **RIPv2** across VLSM subnets in `130.111.0.0/16`, verified with `show ip route` and host `ping` tests. |
-| **Lab 8** | [`Lab8.pkt`](./Lab8.pkt) | [`Network Systems Lab 8.docx`](./Network%20Systems%20Lab%208.docx) | **Part 1:** Dijkstra's SPF shortest-path calculation from `R5` across a 7-router graph (`R1`–`R7`). **Part 2:** Multi-area **OSPFv2** (`R101`–`R104`) demonstrating Area 101/200 segmentation and Area 0 backbone bridging via ABR `R103`. |
-| **Lab 10** | [`Lab10.pkt`](./Lab10.pkt) | [`Network Systems Lab 10.docx`](./Network%20Systems%20Lab%2010.docx) | Multi-area **OSPFv3 (IPv6)** over serial links using `/64` subnets from `2001:DB8:ACAD::/48` across Areas 0, 101, and 200 (`R1`–`R4`), verified via `show ipv6 ospf neighbor`, `show ipv6 route`, and end-to-end `ping ipv6`. |
+| **[01-basic-lan-connectivity](./01-basic-lan-connectivity/)** | Basic LAN & Router Setup | Dual-LAN `Router0` CLI setup & end-to-end `ping` verification | [README](./01-basic-lan-connectivity/README.md) · [Lab1.pkt](./01-basic-lan-connectivity/Lab1.pkt) · [PDF](./01-basic-lan-connectivity/Networks%20Lab1.pdf) |
+| **[03-packet-tracer-topology](./03-packet-tracer-topology/)** | Packet Tracer Topology | Completed `.pkt` simulation file | [README](./03-packet-tracer-topology/README.md) · [Lab3.pkt](./03-packet-tracer-topology/Lab3.pkt) |
+| **[04-vlsm-ipv4-subnetting](./04-vlsm-ipv4-subnetting/)** | VLSM Subnetting | Class B (`130.111.0.0/16`) allocation for 500/400/150-host LANs + `/30` WAN links | [README](./04-vlsm-ipv4-subnetting/README.md) · [Lab4.pkt](./04-vlsm-ipv4-subnetting/Lab4.pkt) · [DOCX](./04-vlsm-ipv4-subnetting/Network%20Systems%20Lab%204.docx) |
+| **[06-distance-vector-routing](./06-distance-vector-routing/)** | Distance Vector Routing | Round-by-round Bellman-Ford convergence across `R1`–`R4` | [README](./06-distance-vector-routing/README.md) · [Lab6.pkt](./06-distance-vector-routing/Lab6.pkt) · [DOCX](./06-distance-vector-routing/Network%20Systems%20Lab%206.docx) |
+| **[07-static-to-ripv2-migration](./07-static-to-ripv2-migration/)** | Static → RIPv2 Migration | Replaced static `ip route` entries with `RIPv2` (`no auto-summary`) across `R104`–`R106` | [README](./07-static-to-ripv2-migration/README.md) · [Lab7.pkt](./07-static-to-ripv2-migration/Lab7.pkt) · [DOCX](./07-static-to-ripv2-migration/Network%20Systems%20Lab%207.docx) |
+| **[08-dijkstra-spf-and-multi-area-ospfv2](./08-dijkstra-spf-and-multi-area-ospfv2/)** | Dijkstra SPF & Multi-Area OSPFv2 | 7-node SPF calculation + OSPF Area 101/200 bridging via Area 0 ABR `R103` | [README](./08-dijkstra-spf-and-multi-area-ospfv2/README.md) · [Lab8.pkt](./08-dijkstra-spf-and-multi-area-ospfv2/Lab8.pkt) · [DOCX](./08-dijkstra-spf-and-multi-area-ospfv2/Network%20Systems%20Lab%208.docx) |
+| **[10-multi-area-ospfv3-ipv6](./10-multi-area-ospfv3-ipv6/)** | Multi-Area OSPFv3 (IPv6) | IPv6 `/64` link addressing (`2001:DB8:ACAD::/48`) across Areas 0, 101, and 200 with ABRs `R2` & `R4` | [README](./10-multi-area-ospfv3-ipv6/README.md) · [Lab10.pkt](./10-multi-area-ospfv3-ipv6/Lab10.pkt) · [DOCX](./10-multi-area-ospfv3-ipv6/Network%20Systems%20Lab%2010.docx) |
 
 ---
 
-## How to Open the Labs
+## How to Use
 
-1. Install **Cisco Packet Tracer** (via [Cisco Networking Academy](https://www.netacad.com/)).
-2. Open any `.pkt` file in this repository to inspect the device topology, running configurations, and simulation state.
-3. Refer to the corresponding `.docx` or `.pdf` document for the addressing tables, CLI configuration commands, theoretical derivations, and verification screenshots.
+1. Install **Cisco Packet Tracer** (available via [Cisco Networking Academy](https://www.netacad.com/)).
+2. Open any `.pkt` file inside its lab folder to inspect device topologies, running configurations, and packet simulation behavior.
+3. View each folder's `README.md` on GitHub for addressing plans, CLI command summaries, topology diagrams, and verification outputs without needing to download the `.docx` files.
